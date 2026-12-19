@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abimael Borges — Desenvolvedor Full Stack</title>
+<meta name="description" content="Sites, sistemas e automações sob medida. Conheça os projetos e produtos digitais de Abimael Borges.">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script defer src="assets/sculpture.js"></script>
+</head>
+<body id="inicio">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+</svg>
+<header><a class="brand" href="#inicio" aria-label="Abimael Borges">ab<i>.</i></a>
+<nav id="nav"><a href="#inicio" class="active">Início</a><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#loja">Loja</a><a href="#sobre">Sobre</a></nav>
+<a href="#contato" class="pill">Vamos conversar <svg class="up"><use href="#arrow"/></svg></a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></header>
+<main>
+<section class="hero">
+<div class="intro">
+<div class="label"><svg class="star" viewBox="0 0 24 24"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"/></svg> Desenvolvedor Full Stack</div>
+<h1>Abimael<br>Borges<i>.</i></h1>
+<p>Crio sites, sistemas e automações sob medida para empresas e profissionais.</p>
+<div class="actions"><a class="pill solid" href="#projetos">Ver projetos <svg class="down"><use href="#arrow"/></svg></a><a class="pill" href="#loja"><svg><use href="#bag"/></svg> Loja digital</a></div>
+</div>
+<div class="art"><div id="scene" aria-hidden="true"></div>
+<div class="controls"><button id="prev" aria-label="Forma anterior"><svg class="back"><use href="#arrow"/></svg></button><span aria-live="polite"><b id="num">01</b> / 03</span><button id="next" aria-label="Próxima forma"><svg><use href="#arrow"/></svg></button><button id="pause" aria-label="Pausar animação">Ⅱ</button></div></div>
+</section>
+<section id="projetos"><div class="heading"><h2>Projetos em destaque<i>.</i></h2><button id="more" aria-expanded="false">Ver todos (10) ↗</button></div>
+<div class="grid" id="works"></div></section>
+<section id="servicos"><h2>Serviços<i>.</i></h2>
+<details open><summary>Sites e lojas virtuais</summary><p>Da primeira página ao catálogo completo, com navegação para celular e integração com seus canais de venda.</p><a href="#contato">Solicitar orçamento ↗</a></details>
+<details><summary>Sistemas e plataformas SaaS</summary><p>Painéis de gestão, áreas de clientes e aplicativos web adaptados ao fluxo da sua equipe.</p><a href="#contato">Solicitar orçamento ↗</a></details>
+<details><summary>Automações e inteligência artificial</summary><p>Integração de APIs, assistentes e rotinas que conectam as ferramentas do seu negócio.</p><a href="#contato">Solicitar orçamento ↗</a></details>
+</section>
+<section id="loja"><h2>Loja digital<i>.</i></h2>
+<div id="filters"></div><div class="grid" id="products"></div>
+</section>
+<section id="sobre"><h2>Sobre mim<i>.</i></h2><p>Sou Abimael Borges, desenvolvedor full stack. Meu trabalho vai da interface ao banco de dados. Já criei soluções para escritórios de advocacia, gráficas e instituições de ensino.</p><a href="https://github.com/abimaelb25">GitHub ↗</a> &nbsp; &nbsp; <a href="https://www.linkedin.com/in/abimaelborges/">LinkedIn ↗</a></section>
+<section id="contato"><h2>Vamos conversar<i>?</i></h2><p>Conte o que você quer construir e para quem.</p><a class="pill solid" href="https://www.linkedin.com/in/abimaelborges/">Falar pelo LinkedIn ↗</a></section>
+</main>
+<footer>© Abimael Borges <a href="#inicio">Voltar ao topo ↑</a></footer>
+</body></html>

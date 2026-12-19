@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abimaelborges.dev.br/sitemap.xml

@@ -1,0 +1,20 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome',args:['--disable-webgl']})
+ try{
+ const p=await b.newPage({viewport:{width:978,height:1261},reducedMotion:'no-preference'})
+ await p.goto(process.argv[2]||require('url').pathToFileURL(process.cwd()+'/index.html').href)
+ await p.waitForFunction(()=>document.querySelector('#num').textContent==='02',null,{timeout:8500})
+ await p.waitForTimeout(500)
+ await p.click('#pause')
+ const turn=()=>p.locator('#scene').evaluate(el=>el.style.rotate)
+ const angle=await turn()
+ assert(parseFloat(angle)>45)
+ await p.waitForTimeout(300)
+ assert.equal(angle,await turn())
+ await p.click('#next')
+ assert.equal(await p.textContent('#num'),'03')
+ await p.screenshot({path:'review/motion.jpg',clip:{x:410,y:105,width:558,height:555}})
+ console.log('OK',angle,await p.locator('link[rel=icon]').count())
+ }finally{await b.close()}
+})()
