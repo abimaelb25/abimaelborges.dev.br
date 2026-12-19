@@ -26,7 +26,7 @@ O monograma ab. e o ponto final laranja ligam a assinatura do cabeçalho aos tí
 
 ## Segundo plano
 
-A onda de pontos, o brilho pêssego e as pequenas cruzes acompanham a navegação. O controle de pausa da escultura também interrompe o fundo. A lógica está em backdrop.js e é incluída em assets/sculpture.js pelo comando npm run build.
+A onda de pontos, o brilho pêssego e as pequenas cruzes acompanham a navegação. As formas alternam automaticamente a cada cinco segundos, sem controles visíveis. A preferência de movimento reduzido é respeitada. A lógica está em backdrop.js e é incluída em assets/sculpture.js pelo comando npm run build.
 
 
 ## Páginas e manutenção

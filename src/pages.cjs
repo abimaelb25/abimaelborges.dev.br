@@ -19,7 +19,7 @@ for(const row of records){
 for(const c of categories)if(c.ids.length)c.example=null
 const action=p=>p.mode==='gratis'?'<a class="pill solid" href="@/baixar/'+p.slug+'">Baixar ZIP grátis ↓</a>':p.mode==='pago'?'<form method="post" action="@/comprar/'+p.slug+'"><button class="pill solid">Comprar por R$ '+p.price.replace(".",",")+'</button></form>':p.url?'<a class="pill solid" href="'+p.url+'" target="_blank" rel="noopener">'+(p.id===7?'Abrir demo':'Visitar site')+' ↗</a>':''
 const root='https://abimaelborges.dev.br/'
-const person={'@type':'Person','@id':root+'#abimael',name:'Abimael Borges',jobTitle:'Desenvolvedor Full Stack',url:root+'sobre/',sameAs:['https://github.com/abimaelb25','https://www.linkedin.com/in/abimaelborges/']}
+const person={'@type':'Person','@id':root+'#abimael',name:'Abimael Borges',jobTitle:'Desenvolvedor Full Stack',url:root+'sobre/',sameAs:['https://github.com/abimaelb25','https://www.linkedin.com/in/abimaelborges/','https://www.instagram.com/abimaelborges.adv/']}
 const author={'@id':person['@id']}
 const site={'@type':'WebSite','@id':root+'#site',name:'Abimael Borges',url:root,inLanguage:'pt-BR',publisher:author}
 
@@ -29,7 +29,7 @@ const add=(path,name,desc,body,extra={})=>pages.set(path,{path,name,desc,body,..
 const link=(path,title,cls='')=>`<a class="${cls}" href="@/${path}index.html">${title}</a>`
 const links=items=>'<div class="directory">'+items.filter(Boolean).map(o=>link(o.path,o.name+' ↗')).join('')+'</div>'
 const cta=link('contato/','Solicitar orçamento ↗','pill solid')
-const linkedin=`<a class="pill solid" href="${person.sameAs[1]}">Falar pelo LinkedIn ↗</a>`
+const social=(extra="")=>`<div class="social"><a class="pill solid" href="${person.sameAs[1]}">Falar pelo LinkedIn ↗</a><a class="pill" href="${person.sameAs[2]}">Instagram @abimaelborges.adv ↗</a>${extra}</div>`
 const cards=ids=>ids.filter(id=>projects[id]).map(id=>{
  const p=projects[id]
  return link(p.path,`<figure style="--tint:${p.color}"><img width="1440" height="900" loading="lazy" alt="Tela inicial de ${p.name}" src="@/${p.pic}"></figure><h3>${p.name} <span>↗</span></h3><small>${p.type}</small>`)
@@ -49,7 +49,7 @@ const home=base.split('<main>')[1].split('</main>')[0]
  .replace('id="works"></div>',`id="works">${cards(order)}</div>${links([{path:'projetos/',name:'Galeria de projetos'}])}`)
  .replaceAll('<a href="#contato">Solicitar orçamento ↗</a>',()=>link(services[s++].path,'Conhecer serviço ↗','sub')+' &nbsp; <a href="#contato">Solicitar orçamento ↗</a>')
  .replace('id="filters"></div><div class="grid" id="products"></div>',`id="filters" hidden>${buttons}</div><div class="grid" id="products">${catalog}</div>${links(categories)}`)
- .replace('Falar pelo LinkedIn ↗</a>', 'Falar pelo LinkedIn ↗</a> &nbsp; '+link('contato/','Preparar orçamento','sub'))
+ .replace('<!-- canais-de-contato -->',social(link('contato/','Preparar orçamento','sub')))
  .replace('src="assets/','src="@/assets/')
 add('','Início','Conheça os projetos de Abimael Borges, desenvolvedor full stack. Confira sites, sistemas SaaS, lojas virtuais e automações com IA para empresas e profissionais.',home)
 add('projetos/','Projetos','Explore projetos de Abimael Borges em educação, gestão, advocacia, comércio e serviços locais.',grid(order))
@@ -78,9 +78,9 @@ for(const c of categories)add(c.path,c.name,c.desc,`<p>${c.desc}</p>`+(c.example
 add('sobre/','Sobre Abimael Borges','Conheça o trabalho de Abimael Borges, desenvolvedor full stack com projetos para escolas, escritórios de advocacia e gráficas.',`
 <p>Sou Abimael Borges, desenvolvedor full stack. Trabalho na interface que as pessoas usam, na lógica do sistema e na organização dos dados.</p>
 <h2>O que desenvolvo</h2><p>Conheça os ${link("projetos/","projetos publicados","sub")} nas áreas de gestão, educação e serviços.</p>
-<p>Você também pode acompanhar meu trabalho no <a class="sub" href="${person.sameAs[0]}">GitHub</a> ou entrar em contato pelo LinkedIn.</p>${linkedin}`,{kind:'ProfilePage',entity:author})
-add('contato/','Contato','Solicite um orçamento de site, sistema ou automação com Abimael Borges pelo LinkedIn. Veja quais informações ajudam a estimar o projeto.',`
-<p>Para conversar sobre um projeto, envie uma mensagem pelo LinkedIn com o objetivo, quem vai usar a solução e o prazo que você tem em mente.</p>${linkedin}
+<p>Você também pode acompanhar meu trabalho no <a class="sub" href="${person.sameAs[0]}">GitHub</a> ou entrar em contato pelo LinkedIn ou Instagram.</p>${social()}`,{kind:'ProfilePage',entity:author})
+add('contato/','Contato','Solicite um orçamento de site, sistema ou automação com Abimael Borges pelo LinkedIn ou Instagram. Veja quais informações ajudam a estimar o projeto.',`
+<p>Para conversar sobre um projeto, envie uma mensagem pelo LinkedIn ou Instagram com o objetivo, quem vai usar a solução e o prazo que você tem em mente.</p>${social()}
 ${contact}<h2>Exemplo de pedido</h2><p>“Tenho uma gráfica e quero receber pedidos pelo site. Hoje a equipe copia os dados para uma planilha. Preciso que o cliente envie o arquivo e consiga acompanhar o pedido. Podemos começar pelo catálogo?”</p>
 <p>Na primeira conversa, use exemplos fictícios e deixe de fora senhas e dados de clientes.</p>${links(services)}`,{kind:'ContactPage'})
 const faq=[

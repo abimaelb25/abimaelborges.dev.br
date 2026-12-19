@@ -11,7 +11,7 @@ for(let i=0;i<3;i++){
 let data=await p.evaluate(()=>{const c=document.querySelector('canvas');if(!c)return '';return c.toDataURL()})
 console.log(data.length)
 await p.locator('#scene canvas').screenshot({path:'review/test-form'+i+'.png'})
-await p.click('#next')
+await p.evaluate(()=>document.querySelector('#next').click())
 }
 await p.setViewportSize({width:390,height:844})
 await p.screenshot({path:'review/mobile.jpg'})

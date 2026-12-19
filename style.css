@@ -93,3 +93,6 @@ footer .directory{margin:0}
 @media(max-width:420px){.detail h1{font-size:10vw}.detail article{padding:18px}.directory{gap:12px}}
 .inquiry{max-width:640px}.inquiry label{display:block;margin:16px 0}.inquiry input,.inquiry textarea{width:100%;padding:12px;font:inherit;display:block;margin-top:6px;border:1px solid #aaa;border-radius:10px}.inquiry p{font-size:14px}
 .art{overflow:clip}#scene{pointer-events:none}
+
+.social{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+@media(max-width:520px){.social{align-items:flex-start;flex-direction:column}.social .pill{font-size:14px;padding:0 16px}}
